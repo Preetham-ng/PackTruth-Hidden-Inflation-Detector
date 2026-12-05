@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, PackageCheck, Upload } from 'lucide-react';
+import { AiAssistant } from './components/AiAssistant';
 import {
   TabAuditLog,
   TabBrandsCategories,
@@ -726,6 +727,8 @@ export default function App() {
           </main>
         </div>
       )}
+
+      <AiAssistant result={result} />
     </div>
   );
 }

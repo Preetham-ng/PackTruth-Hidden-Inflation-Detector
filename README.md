@@ -1,83 +1,136 @@
-# PackTruth – Hidden Inflation Detector
+<div align="center">
 
-A client-side retail price and pack-size intelligence web app that uncovers **shrinkflation**, **skimpflation**, and **hidden unit-price inflation** from grocery and FMCG datasets. Upload any CSV, Excel (`.xlsx`/`.xls`), or JSON price history file—or explore the built-in sample datasets—to see what actually got smaller or pricier per 100g, 100ml, or unit.
+# PackTruth — The Hidden Inflation Detector
 
-Repository: [`Preetham-ng/PackTruth-Hidden-Inflation-Detector`](https://github.com/Preetham-ng/PackTruth-Hidden-Inflation-Detector)
+**Uncover shrinkflation, hidden price increases, and unit-price inflation across everyday retail and grocery datasets.**
+
+![React](https://img.shields.io/badge/React-19-14282E?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-7-14282E?style=flat-square&logo=typescript&logoColor=3178C6)
+![Vite](https://img.shields.io/badge/Vite-8-14282E?style=flat-square&logo=vite&logoColor=646CFF)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-14282E?style=flat-square&logo=tailwindcss&logoColor=06B6D4)
+![Express](https://img.shields.io/badge/Express-Server-14282E?style=flat-square&logo=express&logoColor=white)
+![Gemini AI](https://img.shields.io/badge/Gemini_AI-Assistant-0D9488?style=flat-square&logo=googlegemini&logoColor=white)
+
+[Features](#key-features) • [How It Works](#how-it-works) • [Sample Data](#built-in-sample-datasets) • [Tech Stack](#tech-stack) • [Getting Started](#getting-started) • [Push to GitHub](#pushing-to-github)
+
+</div>
+
+---
+
+## Why PackTruth?
+
+Sticker prices do not always tell the full story. When a package shrinks while its displayed price stays the same, shoppers quietly pay more for every gram or millilitre:
+
+| Stage | Pack Size | Sticker Price | True Unit Cost | What Changed |
+| --- | --- | --- | --- | --- |
+| **Before** | `500g` | `₹100.00` | `₹20.00 / 100g` | Baseline observation |
+| **After** | `425g` | `₹100.00` *(unchanged)* | `₹23.53 / 100g` | **+17.6% hidden inflation** (`-15%` less product) |
+
+Upload any CSV, Excel (`.xlsx` / `.xls`), or JSON price sheet—or launch one of the four bundled datasets—and PackTruth automatically normalizes units, detects shrinkflation events, benchmarks stores, estimates consumer wallet impact, and lets you ask questions through the built-in **PackTruth AI Assistant**.
+
+---
+
+## How It Works
+
+```text
+  CSV / Excel / JSON ──▶ Smart Column Mapper & Cleaner ──▶ Unit-Price Engine (₹/100g, ₹/100ml)
+                                                                       │
+         ┌─────────────────────────────┬───────────────────────────────┴──────────────────────────┐
+         ▼                             ▼                                                          ▼
+  Shrinkflation &              Store Benchmarking &                                       Anomaly Detection &
+  Brand Scorecards             Wallet Impact (INR)                                        3-Month Forecasting
+         │                             │                                                          │
+         └─────────────────────────────┴──────────────┬───────────────────────────────────────────┘
+                                                      ▼
+                            5-Pillar Interactive Dashboard + Streaming AI Assistant
+```
 
 ---
 
 ## Key Features
 
-### 1. Guided, Friendly Analytics Dashboard
-Organized around 5 clear decision pillars so non-technical users can go straight to answers:
-- **Overview** – Executive summary cards, top shrinkflation before-vs-after highlights (e.g., `500g -> 425g` at the same price = `+17.6%` per 100g), key insights, and data quality profiling (`0–100` score).
-- **Products** – Product-level pack timelines, volatility (CV), evidence explorer, and price/size event breakdowns (`Pack Shrink & Price Up`, `Shrinkflation`, `Direct Price Hike`, `Price Drop`).
-- **Brands & Stores** – Brand inflation scorecards, category inflation rankings, and fair same-product/same-unit/same-month store price benchmarking.
-- **Impact & Forecasts** – Estimated consumer wallet impact in INR, monthly & quarterly inflation trends, multi-method anomaly detection (MAD Z-score, Isolation Forest, Store Divergence), and 3-month time-series forecasts with 95% confidence intervals.
-- **Alerts & Exports** – Early warning triggers, plain-English AI insights, walk-forward forecast accuracy evaluation, transformation audit logs, and one-click CSV exports.
+### 1. Five-Pillar Analytics Workspace
+| Pillar | Included Views & Capabilities |
+| --- | --- |
+| **Overview** | Executive KPIs, before-vs-after shrinkflation highlights, key plain-English takeaways, shrinkflation timeline, and `0–100` data quality profiling |
+| **Products** | Product tracker, pack-size & unit-price timelines, volatility (CV), and a filterable before-and-after evidence log |
+| **Brands & Stores** | Brand inflation scorecards, category inflation rankings, store averages, and fair same-product / same-unit / same-month store benchmarking |
+| **Impact & Forecasts** | Theoretical extra cost to shoppers in INR, monthly/quarterly inflation trends, and 3-month Holt ETS / AR / SMA price forecasts with 95% confidence intervals |
+| **Alerts & Exports** | Early warning triggers, multi-method price anomalies (MAD Z-score, Isolation Forest, Store Divergence), forecast accuracy evaluation, transformation audit logs, and CSV exports |
 
-### 2. Zero-Friction Data Ingestion & Cleaning
-- Supports **CSV / TSV**, **Excel (`.xlsx` / `.xls`)**, and **JSON** uploads directly in the browser.
-- **Automatic Column Mapping**: Fuzzy, keyword, and content-based inference automatically matches columns like product, brand, category, store, price, size, unit, and date.
-- **Unit Standardization**: Converts `kg` to `g` and `L` to `ml` automatically to compute comparable unit prices (`INR per 100g`, `INR per 100ml`, or `INR per unit`).
-- **One-Click Sensitivity Presets**: Switch between `Relaxed`, `Balanced`, and `Strict` shrinkflation thresholds or fine-tune custom sliders, date filters, and session run history.
+### 2. Built-in Streaming AI Assistant
+- **Ask PackTruth AI** drawer accessible from both the welcome screen and any analytics tab.
+- Streams plain-English answers grounded directly in your active dataset's metrics (worst shrinking products, cheapest stores, wallet impact, early warnings, and column tips).
+- Powered server-side via `@google/genai` (`POST /api/assistant/chat`) so API keys remain strictly on the server.
+
+### 3. Zero-Friction Ingestion & Sensitivity Controls
+- **No manual column renaming**: Fuzzy, keyword, and content-based inference maps product, brand, category, store, price, quantity, unit, and date columns automatically.
+- **Automatic unit standardization**: Converts `kg → g` and `L → ml` and cleans currency formatting while keeping a full audit log.
+- **One-click sensitivity presets**: Switch between `Relaxed`, `Balanced`, and `Strict` thresholds or fine-tune custom sliders, date filters, and browser run history.
 
 ---
 
-## Built-in Sample Datasets (`public/data/`)
+## Built-in Sample Datasets
 
-| File | Description |
-| --- | --- |
-| `packtruth_test_dataset.csv` | Clean standard retail test dataset (720 rows) |
-| `packtruth_test_messy.csv` | Messy real-world sample with formatting/unit variations (293 rows) |
-| `dataset.csv` | Compact retail price & size sample (240 rows) |
-| `packtruth_master_analytics-v3.csv` | Large multi-store, multi-category analytics dataset (7,680 rows) |
+Located in [`public/data/`](public/data/):
+
+| Dataset | Rows | Best For |
+| --- | ---: | --- |
+| `packtruth_test_dataset.csv` | 720 | Clean retail price & pack-size baseline analysis |
+| `packtruth_test_messy.csv` | 293 | Testing automatic cleaning, deduplication, and unit normalization |
+| `dataset.csv` | 240 | Quick lightweight product & store walkthrough |
+| `packtruth_master_analytics-v3.csv` | 7,680 | Multi-store, multi-category trends, anomalies, and forecasting |
 
 ---
 
 ## Tech Stack
 
-- **Framework**: React 19 + TypeScript + Vite 8
-- **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`)
-- **Charts & Icons**: Chart.js 4 + Lucide React
-- **File Parsing**: PapaParse (CSV/TSV) + SheetJS / `xlsx` (Excel `.xlsx`/`.xls`)
+| Layer | Technologies |
+| --- | --- |
+| **Frontend** | React 19, TypeScript, Vite 8, Tailwind CSS v4, Lucide React |
+| **Charts & Parsing** | Chart.js 4, PapaParse (CSV/TSV), SheetJS / `xlsx` (Excel) |
+| **Backend & AI** | Express, `tsx`, `@google/genai` (`gemini-4-hydrogen` SSE streaming) |
 
 ---
 
 ## Project Structure
 
 ```text
-├── index.html                  # App entry & typography setup
-├── metadata.json               # App metadata
-├── package.json                # Dependencies and npm scripts
+├── index.html                        # App entry point & typography setup
+├── metadata.json                     # App metadata & capabilities
+├── package.json                      # Dependencies & npm scripts
+├── server.ts                         # Express server, Vite middleware & /api/assistant/chat
+├── .env.example                      # Environment variable template
 ├── public/
-│   └── data/                   # Bundled sample CSV datasets
+│   └── data/                         # Bundled sample retail CSV datasets
 └── src/
-    ├── App.tsx                 # Main layout, navigation pillars, and welcome flow
-    ├── index.css               # Tailwind CSS v4 theme tokens
-    ├── assets/images/          # Studio grocery visual asset
+    ├── App.tsx                       # Main workspace, 5-pillar navigation & welcome screen
+    ├── index.css                     # Tailwind CSS v4 theme configuration
+    ├── assets/images/                # Studio visual asset
     ├── components/
-    │   ├── ChartCanvas.tsx     # Reusable Chart.js canvas wrapper
-    │   ├── DataTable.tsx       # Interactive sortable/searchable data table
-    │   ├── Part1Tabs.tsx       # Overview, Shrinkflation, Data Quality, Products & Stores
-    │   ├── Part3Tabs.tsx       # Brand/Category Intelligence, Impact, Trends & Exports
-    │   ├── Part4Tabs.tsx       # Anomaly Detection, Forecasting, Warnings & Model Eval
-    │   ├── Sidebar.tsx         # Presets, threshold sliders, date filter & run history
-    │   └── helpers.tsx         # Plain-English labels, metric cards, and CSV badges
+    │   ├── AiAssistant.tsx           # Streaming slide-over AI assistant drawer
+    │   ├── ChartCanvas.tsx           # Reusable Chart.js wrapper
+    │   ├── DataTable.tsx             # Sortable, searchable data table
+    │   ├── Part1Tabs.tsx             # Overview, Shrinkflation, Data Health, Products & Stores
+    │   ├── Part3Tabs.tsx             # Brands, Categories, Store Finder, Impact & Exports
+    │   ├── Part4Tabs.tsx             # Anomalies, Forecasts, Early Warnings & Evaluation
+    │   ├── Sidebar.tsx               # Presets, threshold controls, date filters & run history
+    │   └── helpers.tsx               # Plain-English labels, metric cards & formatting helpers
     └── engine/
-        ├── types.ts            # Shared pipeline and analytics types
-        ├── fileParser.ts       # CSV, Excel, and JSON browser parser
-        ├── columnMapper.ts     # Automatic schema mapping
-        ├── dataProfiler.ts     # Dataset quality scoring (0–100)
-        ├── dataCleaner.ts      # Normalization, unit conversion & audit log
-        ├── unitPriceEngine.ts  # Chronological unit-price change detection
-        ├── shrinkflationDetector.ts
-        ├── analytics.ts        # Core dashboard & store/brand aggregations
-        ├── part3Analytics.ts   # Product timelines, fair store benchmarks & wallet impact
-        ├── part4Anomaly.ts     # MAD Z-score, Isolation Forest & store divergence
-        ├── part4Forecast.ts    # Holt ETS, AR trend & SMA forecasting with 95% CI
-        ├── part4AlertsAndInsights.ts
-        └── pipeline.ts         # End-to-end browser analytics orchestrator & CSV exporters
+        ├── types.ts                  # Shared pipeline & analytics TypeScript interfaces
+        ├── assistantContext.ts       # Compact dataset summary builder for AI Q&A
+        ├── fileParser.ts             # Browser CSV, Excel & JSON parser
+        ├── columnMapper.ts           # Automatic schema & column detection
+        ├── dataProfiler.ts           # Dataset quality scoring (0–100) & deductions
+        ├── dataCleaner.ts            # Unit conversion, cleanup & audit trail
+        ├── unitPriceEngine.ts        # Chronological unit-price change calculations
+        ├── shrinkflationDetector.ts  # Event classification & shrinkflation tagging
+        ├── analytics.ts              # Core summary, brand & store aggregations
+        ├── part3Analytics.ts         # Timelines, fair store benchmarks & wallet impact
+        ├── part4Anomaly.ts           # MAD Z-score, Isolation Forest & store divergence
+        ├── part4Forecast.ts          # Holt ETS, AR trend & SMA forecasting (95% CI)
+        ├── part4AlertsAndInsights.ts # Early warnings, insights & walk-forward evaluation
+        └── pipeline.ts               # End-to-end analytics orchestrator & CSV exporters
 ```
 
 ---
@@ -85,36 +138,53 @@ Organized around 5 clear decision pillars so non-technical users can go straight
 ## Getting Started
 
 ### Prerequisites
-- Node.js 18+ and npm
+- **Node.js 18+** (Node 22+ recommended) and **npm**
+- A **Gemini API key** (optional for browsing charts/analytics; required for the **Ask PackTruth AI** assistant)
 
-### Run Locally
-
+### 1. Install Dependencies
 ```bash
 npm install
-npm run dev
 ```
 
+### 2. Configure Environment Variables
+Copy `.env.example` to `.env` and set your key:
+```bash
+cp .env.example .env
+```
+```env
+GEMINI_API_KEY="your_gemini_api_key"
+```
+
+### 3. Run in Development
+```bash
+npm run dev
+```
 Open `http://localhost:3000` in your browser.
 
-### Build & Type-Check
-
+### 4. Type-Check, Build & Run Production Server
 ```bash
 npm run lint
 npm run build
-npm run preview
+npm start
 ```
 
 ---
 
 ## Pushing to GitHub
 
-After downloading or exporting the project locally, push it to `Preetham-ng/PackTruth-Hidden-Inflation-Detector`:
+To push this project to [`Preetham-ng/PackTruth-Hidden-Inflation-Detector`](https://github.com/Preetham-ng/PackTruth-Hidden-Inflation-Detector):
 
 ```bash
 git init
 git branch -M main
 git remote add origin https://github.com/Preetham-ng/PackTruth-Hidden-Inflation-Detector.git
 git add .
-git commit -m "feat: PackTruth Hidden Inflation Detector web app"
+git commit -m "feat: PackTruth Hidden Inflation Detector with AI assistant"
 git push -u origin main
 ```
+
+---
+
+<div align="center">
+Built for transparent retail pricing and shrinkflation analysis.
+</div>
