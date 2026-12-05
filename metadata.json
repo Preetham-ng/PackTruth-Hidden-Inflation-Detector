@@ -1,0 +1,6 @@
+{
+  "name": "PackTruth – Hidden Inflation Detector",
+  "description": "Retail dataset analyzer for detecting shrinkflation, hidden price increases, unit-price inflation, anomalies, and price forecasts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
