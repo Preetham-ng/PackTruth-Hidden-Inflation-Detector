@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, PackageCheck, Upload } from 'lucide-react';
+import { ArrowRight, Download, PackageCheck, Upload } from 'lucide-react';
 import { AiAssistant } from './components/AiAssistant';
 import {
   TabAuditLog,
@@ -529,18 +529,31 @@ export default function App() {
             </div>
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               {SAMPLE_DATASETS.map((s) => (
-                <button
+                <div
                   key={s.id}
-                  type="button"
-                  onClick={() => void handleLoadSample(s)}
-                  className="flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-[#14282E] hover:bg-slate-50"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-[#14282E]"
                 >
-                  <div>
+                  <button
+                    type="button"
+                    onClick={() => void handleLoadSample(s)}
+                    className="min-w-0 flex-1 text-left"
+                  >
                     <div className="text-sm font-bold text-slate-900">{s.label}</div>
                     <div className="mt-0.5 text-xs text-slate-500">{s.description}</div>
-                  </div>
-                  <div className="shrink-0 text-xs font-semibold text-[#14282E] tabular-nums">{s.rowsHint}</div>
-                </button>
+                    <div className="mt-1 text-[11px] font-semibold text-[#14282E] tabular-nums">
+                      {s.rowsHint} · {s.filename}
+                    </div>
+                  </button>
+                  <a
+                    href={s.url}
+                    download={s.filename}
+                    title={`Download ${s.filename}`}
+                    className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-[#14282E] hover:bg-white hover:text-slate-900"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    CSV
+                  </a>
+                </div>
               ))}
             </div>
           </section>

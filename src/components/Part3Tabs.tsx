@@ -700,6 +700,13 @@ export function TabExplainableInsights({ p3 }: { p3: Part3Result }) {
 export function TabDownloadReports({ result, p3 }: { result: PipelineResult; p3: Part3Result | null }) {
   const buttons: Array<{ label: string; hint: string; filename: string; data: Record<string, unknown>[]; core: boolean }> = [
     {
+      label: 'Raw Input Data (as CSV)',
+      hint: 'Original uploaded or sample rows converted to CSV',
+      filename: 'raw_input.csv',
+      data: result.rawRows as unknown as Record<string, unknown>[],
+      core: true,
+    },
+    {
       label: 'All Price & Shrinkflation Events',
       hint: 'Full analysed table with unit prices and flags',
       filename: 'shrinkflation_events.csv',
